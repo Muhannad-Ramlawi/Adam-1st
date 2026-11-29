@@ -9,9 +9,8 @@ A tap-to-open, bilingual (English / عربي) first-birthday invitation in a Bos
 2. **Hero**: your baby popping out of a gold arch with a crown, shimmering "BOSS PARTY!" title, date & time
 3. **Countdown** with animated progress rings (live to 18 Dec 2026, 1:00 PM)
 4. A short **note from Mom & Dad**
-5. A looping **photo strip** (tap a photo to enlarge)
-6. **Meeting details**: date, time, venue, an embedded **Google Map**, **Open in Maps**, **Add to Calendar** (.ics) and optional **RSVP on WhatsApp**
-7. **English ⇄ عربي** switch (full right-to-left layout and Arabic numerals) and a **music mute** button
+5. **Meeting details**: date, time, venue, an embedded **Google Map**, **Open in Maps**, **Add to Calendar** (.ics) and optional **RSVP on WhatsApp**
+6. **English ⇄ عربي** switch (Egyptian Arabic, full right-to-left layout and Arabic numerals) and a **music mute** button
 
 ## Customize (everything is at the top of `script.js`)
 ```js
@@ -21,7 +20,6 @@ const INVITE = {
   mapQuery: "Triumph Luxury Hotel New Cairo",   // what the embedded map shows
   whatsapp: "201001234567",                     // country code, no "+"; leave "" to hide the RSVP button
   babyName: { en: "Adam", ar: "آدم" },
-  moments: ["assets/moments/full.jpg", ...],    // add your own photos here
 };
 ```
 The English and Arabic texts (including the note from Mom & Dad) are in the `I18N` block just below.
@@ -29,8 +27,8 @@ The English and Arabic texts (including the note from Mom & Dad) are in the `I18
 ## Music
 By default a Happy Birthday melody is played live in the browser. To use a real recording, add **`assets/song.mp3`** (or `assets/happy-birthday.mp3`) — it's picked up automatically.
 
-## Add more photos
-Copy photos into `assets/moments/` and add their paths to `moments` in `script.js`. (Portrait 4:5 photos look best.)
+## Change the baby photo
+Replace `assets/baby-boss.png` with another background-removed (transparent PNG) photo using the same file name.
 
 ## Publish on GitHub Pages
 1. Create a repository (e.g. `boss-invitation`) and upload all files, keeping the `assets` folder.

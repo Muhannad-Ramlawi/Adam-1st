@@ -12,17 +12,8 @@ const INVITE = {
   babyName: { en: "Adam", ar: "آدم" },   // shown big in the hero and used across the texts ({name})
   place: {
     en: "Triumph Luxury Hotel – Pool Restaurant, New Cairo",
-    ar: "فندق تريومف لاكجري – مطعم حمام السباحة، القاهرة الجديدة",
+    ar: "فندق تريومف لاكجري – مطعم المسبح، القاهرة الجديدة",
   },
-
-  // Photos in the looping strip. Add your own to assets/moments/ and list them here.
-  moments: [
-    "assets/moments/full.jpg",
-    "assets/moments/head.jpg",
-    "assets/moments/face.jpg",
-    "assets/moments/tie.jpg",
-    "assets/moments/crown.jpg",
-  ],
 };
 
 /* ---------- Texts (English / عربي) ---------- */
@@ -42,8 +33,6 @@ const I18N = {
     cd_live: "The meeting is in session! 🎉",
     msg_body: "One year ago, the most important boss in our lives joined the family. {name} runs the house, the schedule and every heart in it. Come celebrate his first year with cake, laughter and one very serious meeting.",
     msg_sign: "— Mom & Dad",
-    mo_title: "{name}'s First Year",
-    mo_sub: "Sharing his first memories with you",
     dt_title: "Meeting Details",
     dt_date: "Date", dt_time: "Time", dt_venue: "Venue",
     btn_maps: "Open in Maps", btn_cal: "Add to Calendar", btn_rsvp: "RSVP on WhatsApp",
@@ -53,29 +42,27 @@ const I18N = {
     rsvp_text: "Hi! I'm coming to {name}'s Boss Party 🎉",
   },
   ar: {
-    title: "حفلة الزعيم 👑 عيد ميلاد {name} الأول | أنتم مدعوون",
+    title: "حفلة البوس 👑 عيد ميلاد {name} الأول | إنتوا معزومين",
     lang_btn: "EN",
-    gate_kicker: "سرّي للغاية · للمدعوين فقط",
-    gate_title: "اجتماع <em>مهم جدًا</em> في انتظاركم",
-    tap: "اضغط للفتح",
-    hero_kicker: "أنتم مدعوون إلى",
-    hero_title: "حفلة الزعيم!",
-    hero_sub: "يُتمّ عامه الأول",
-    scroll: "مرّر لأسفل",
-    cd_title: "باقي على حفلة الزعيم",
+    gate_kicker: "سري جدًا · للمعزومين بس",
+    gate_title: "فيه اجتماع <em>مهم أوي</em> مستنيكم",
+    tap: "دوس عشان تفتح",
+    hero_kicker: "إنتوا معزومين على",
+    hero_title: "حفلة البوس!",
+    hero_sub: "بيكمّل سنة",
+    scroll: "انزل تحت",
+    cd_title: "فاضل على حفلة البوس",
     u_days: "يوم", u_hours: "ساعة", u_min: "دقيقة", u_sec: "ثانية",
-    cd_live: "الاجتماع بدأ! 🎉",
-    msg_body: "منذ عام واحد، انضمّ إلى عائلتنا أهمّ زعيم في حياتنا. {name} يدير البيت وجدولنا وكل القلوب فيه. تعالوا نحتفل بعامه الأول بالكعك والضحك واجتماع جادّ جدًا.",
+    cd_live: "الاجتماع بدأ يا جماعة! 🎉",
+    msg_body: "من سنة، أهم بوس في حياتنا دخل العيلة. {name} ماسك البيت والمواعيد وكل القلوب. تعالوا نحتفل بسنته الأولى بالتورتة والضحك واجتماع جد جدًا.",
     msg_sign: "— ماما وبابا",
-    mo_title: "السنة الأولى من عمر {name}",
-    mo_sub: "نشارككم أجمل لحظاته الأولى",
-    dt_title: "تفاصيل الحفل",
-    dt_date: "التاريخ", dt_time: "الموعد", dt_venue: "المكان",
-    btn_maps: "افتح الخريطة", btn_cal: "أضف إلى التقويم", btn_rsvp: "تأكيد الحضور عبر واتساب",
-    dt_note: "الحضور إلزامي، والكعكة غير قابلة للتفاوض 🎂",
-    foot: "صُنع بحب من ماما وبابا",
-    ics_title: "حفلة الزعيم – عيد ميلاد {name} الأول 👑",
-    rsvp_text: "مرحبًا! سأحضر حفلة الزعيم {name} 🎉",
+    dt_title: "تفاصيل الحفلة",
+    dt_date: "التاريخ", dt_time: "الميعاد", dt_venue: "المكان",
+    btn_maps: "افتح الخريطة", btn_cal: "ضيفها في التقويم", btn_rsvp: "أكّد حضورك على واتساب",
+    dt_note: "الحضور إجباري، والتورتة مش للنقاش 🎂",
+    foot: "اتعمل بحب من ماما وبابا",
+    ics_title: "حفلة البوس – عيد ميلاد {name} الأول 👑",
+    rsvp_text: "أهلاً! أنا جاي حفلة البوس {name} 🎉",
   },
 };
 
@@ -188,31 +175,6 @@ $("calBtn").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   burst(80);
 });
-
-/* ---------- Moments strip (looping) + lightbox ---------- */
-(function moments() {
-  const track = $("track");
-  const make = (src) => {
-    const f = document.createElement("figure");
-    f.className = "polaroid";
-    f.innerHTML = `<img src="${src}" alt="" loading="lazy" />`;
-    f.onclick = () => openLightbox(src);
-    return f;
-  };
-  // repeat the set so the strip is always wider than the screen, then double it for a seamless loop
-  let set = [...INVITE.moments];
-  while (set.length && set.length < 8) set = set.concat(INVITE.moments);
-  [...set, ...set].forEach((src) => track.appendChild(make(src)));
-  // the strip moves by half its width, so keep it proportional to the number of photos
-  track.style.animationDuration = Math.max(24, set.length * 6) + "s";
-})();
-function openLightbox(src) {
-  const lb = document.createElement("div");
-  lb.style.cssText = "position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;background:rgba(5,11,28,.93);cursor:zoom-out";
-  lb.innerHTML = `<img src="${src}" alt="" style="max-width:100%;max-height:90vh;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.5)">`;
-  lb.onclick = () => lb.remove();
-  document.body.appendChild(lb);
-}
 
 /* =========================================================
    🎵  MUSIC  (assets/song.mp3 if present, else a synthesized Happy Birthday)
